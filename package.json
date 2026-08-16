@@ -1,8 +1,8 @@
 {
   "name": "dsh-chinese-mode",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
-  "description": "DSH 全局中文模式：输入框「中」字开关，开启即向任意 preset 无条件注入中文 system prompt，锚定模式晋升后生效。",
+  "description": "DSH 全局中文模式：输入框「中」字开关，开启即向任意 preset 注入语言要求；区域开关控制中文/英文，锚定模式可单独设定思考语言。",
   "keywords": [
     "deepseek",
     "harness",
