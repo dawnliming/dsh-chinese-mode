@@ -1,0 +1,4 @@
+# dsh-chinese-mode bundle patch
+- insert:
+    - id: dsh-chinese-mode
+      name: 'dsh-chinese-mode'

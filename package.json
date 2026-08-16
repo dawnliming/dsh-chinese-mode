@@ -1,0 +1,57 @@
+{
+  "name": "dsh-chinese-mode",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "DSH 全局中文模式：输入框「中」字开关，开启即向任意 preset 无条件注入中文 system prompt，锚定模式晋升后生效。",
+  "keywords": [
+    "deepseek",
+    "harness",
+    "dsh",
+    "dsh-plugin",
+    "chinese",
+    "中文",
+    "zh"
+  ],
+  "author": "离冥",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dawnliming/dsh-chinese-mode.git"
+  },
+  "homepage": "https://github.com/dawnliming/dsh-chinese-mode",
+  "bugs": {
+    "url": "https://github.com/dawnliming/dsh-chinese-mode/issues"
+  },
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ],
+      "platform": "web"
+    }
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "README.zh.md",
+    "LICENSE"
+  ],
+  "peerDependencies": {
+    "@deepseek-ai/dsh-client-ui-slots": "^0.1.0-rc.6",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "license": "MIT"
+}
