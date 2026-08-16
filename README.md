@@ -8,12 +8,12 @@ DeepSeek Harness Web 全局中文模式插件：在输入框权限选择后提�
 
 - **全局且持久化**：开关存于宿主侧设置（`dsh-chinese-mode` 命名空间），对所有会话生效。
 - **无条件注入**：开启即注入，不做「已有中文」检测；注入位置在 persona 之前。
-- **分区域控制**：回复、思考、工具三块区域可分别开关中文注入，各自文案独立编辑。
-- **设置页**：在 dsh 设置中提供「中文模式」配置页（总开关、区域开关、文案编辑与一键恢复、锚定关键词）。
-- **输入框快捷开关**：输入框旁的「中」开关可一键切换总开关，也可在设置页隐藏。
+- **分区域语言开关**：回复、思考、工具三块区域各自开关——开启=中文，关闭=英文（正向指令，实测有效）。
+- **设置页**：在 dsh 设置中提供「中文模式」配置页（总开关、区域开关、锚定关键词与行为）。文案由内置默认值管理，避免手动填写污染 system prompt。
+- **输入框快捷开关**：输入框旁的「中」开关一键关闭；总开关关闭时按钮自动隐藏，设置页是唯一入口。
 - **任意 preset 均生效**，包括 complete persona。
-- **锚定模式感知**：梁神 / 锚定 preset 首轮晋升前跳过注入，晋升后自动生效。
-- **关闭即移除**：关闭开关后从后续组装中移除该 section；不翻译历史消息，也不插入可见聊天内容。
+- **锚定模式**：开启后锚定 preset 下思考用英文、回复/工具仍按设定；关闭则无视锚定，按常规设定。
+- **关闭即移除**：关闭总开关后从后续组装中移除该 section；不翻译历史消息，也不插入可见聊天内容。
 
 ## 安装
 
@@ -29,14 +29,13 @@ dsh plugin --profile web add github:dawnliming/dsh-chinese-mode
 
 | 字段 | 默认 | 说明 |
 | --- | --- | --- |
-| `enabled` | `false` | 总开关。 |
-| `showSwitch` | `true` | 是否显示输入框旁的「中」快捷开关。 |
-| `replyChinese` | `true` | 是否注入「回复用中文」要求。 |
-| `thinkingChinese` | `true` | 是否注入「思考用中文」要求。 |
-| `toolsChinese` | `true` | 是否注入「工具/界面文案用中文」要求。 |
-| `textReply` / `textThinking` / `textTools` | 各区域默认文案 | 各区域注入文案，可在设置页编辑并一键恢复默认。 |
-| `anchoredPresetKeywords` | `liangshen, 梁神, anchored, 锚定` | 视为锚定模式的 preset 名称关键词（逗号分隔）。 |
-| `skipAnchoredFirstRound` | `true` | 锚定 preset 首轮（晋升前）跳过注入。 |
+| `enabled` | `false` | 总开关；关闭后完全不注入，输入框按钮隐藏。 |
+| `replyChinese` | `true` | 回复区域语言：开=中文，关=英文。 |
+| `thinkingChinese` | `true` | 思考区域语言：开=中文，关=英文。 |
+| `toolsChinese` | `true` | 工具/界面区域语言：开=中文，关=英文。 |
+| `textReply` / `textThinking` / `textTools` | 各区域默认中文文案 | 内置中文文案（英文文案内置对应英文版）；设置页不提供编辑，避免污染。 |
+| `anchoredPresetKeywords` | `liangshen, 梁神, anchored, 锚定` | 视为锚定模式的 preset 名称关键词（逗号分隔，设置页可编辑）。 |
+| `anchoredMode` | `true` | 锚定 preset 下思考用英文，回复/工具按设定；关闭则无视锚定。 |
 
 > 旧版单个 `text` 字段会在升级后自动作为「回复文案」保留。
 
