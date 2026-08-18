@@ -1,8 +1,8 @@
 {
   "name": "dsh-chinese-mode",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "type": "module",
-  "description": "DSH 全局中文模式：输入框「中」字开关，开启即向任意 preset 注入语言要求；区域开关控制中文/英文，锚定模式可单独设定思考语言。",
+  "description": "DSH 全局中文模式：输入框紧凑胶囊开关，开启即向任意 preset（complete persona 除外）注入语言要求；区域开关控制中文/英文，锚定兼容默认关闭并可单独设定思考语言。",
   "keywords": [
     "deepseek",
     "harness",
@@ -54,6 +54,7 @@
     "react-dom": "^18.2.0"
   },
   "dependencies": {
+    "@deepseek-ai/dsh-agent-presets": "^0.1.0-rc.6",
     "@deepseek-ai/schemastery": "^3.18.1"
   },
   "license": "MIT"
